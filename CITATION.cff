@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article it accompanies and this repository."
+title: "Code for 'Rational Fourier series on the real line'"
+type: software
+authors:
+  - family-names: Figueiras-Garcia
+    given-names: David
+license: MIT
+repository-code: "https://github.com/davidfgarcia/public-rational-fourier"
+abstract: >-
+  Reference implementation of the rational Fourier bases on the real line, the mapped FFT
+  and the FFT Hilbert transform described in the article 'Rational Fourier series on the
+  real line', with the scripts that compute and check every number, table and figure of
+  the article.
+keywords:
+  - rational functions
+  - Fourier series
+  - real line
+  - fast Fourier transform
+  - Hilbert transform

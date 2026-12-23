@@ -1,0 +1,235 @@
+== Section 2: basis ==
+[PASS] <gamma_m, gamma_n>_omega = 2 delta_mn: max |diff| 1.35e-16
+[PASS] <phi_1, phi_2>_omega = 0: max |diff| 5.55e-17
+[PASS] phi_2 = (1 - 6x^2 + x^4)/(1+x^2)^2: max |diff| 3.33e-16
+[PASS] (2.4) p_1, q_1: max |diff| 3.05e-16
+[PASS] (2.5) Chebyshev form, n=1: max |diff| 4.19e-15
+[PASS] phi_1 = (-1)^n TB_2n, psi_1 = (-1)^(n+1) SB_2n: max |diff| 5.98e-16
+[PASS] (2.4) p_2, q_2: max |diff| 6.11e-16
+[PASS] (2.5) Chebyshev form, n=2: max |diff| 8.38e-15
+[PASS] phi_2 = (-1)^n TB_2n, psi_2 = (-1)^(n+1) SB_2n: max |diff| 1.20e-15
+[PASS] (2.4) p_3, q_3: max |diff| 9.93e-16
+[PASS] (2.5) Chebyshev form, n=3: max |diff| 1.17e-14
+[PASS] phi_3 = (-1)^n TB_2n, psi_3 = (-1)^(n+1) SB_2n: max |diff| 3.92e-15
+[PASS] (2.4) p_4, q_4: max |diff| 1.22e-15
+[PASS] (2.5) Chebyshev form, n=4: max |diff| 1.68e-14
+[PASS] phi_4 = (-1)^n TB_2n, psi_4 = (-1)^(n+1) SB_2n: max |diff| 2.29e-15
+[PASS] (2.4) p_5, q_5: max |diff| 2.75e-15
+[PASS] (2.5) Chebyshev form, n=5: max |diff| 2.01e-14
+[PASS] phi_5 = (-1)^n TB_2n, psi_5 = (-1)^(n+1) SB_2n: max |diff| 5.91e-15
+[PASS] (2.3) gamma_1' = i n [gamma_n + (gamma_(n+1) + gamma_(n-1))/2]: max |diff| 2.00e-10
+[PASS] (2.3) gamma_3' = i n [gamma_n + (gamma_(n+1) + gamma_(n-1))/2]: max |diff| 5.32e-10
+[PASS] (2.3) gamma_-2' = i n [gamma_n + (gamma_(n+1) + gamma_(n-1))/2]: max |diff| 3.65e-10
+[PASS] zeros of phi_4: max |diff| 2.83e-15
+
+== Section 3: expansions ==
+[PASS] Prop 3.4 coefficients, c=0.3: max |diff| 2.16e-16
+[PASS] (3.4) sup error is attained, c=0.3, N=0: max |diff| 8.88e-16
+[PASS] (3.3) L2 error, c=0.3, N=0: max |diff| 4.44e-16
+[PASS] (3.4) sup error is attained, c=0.3, N=3: max |diff| 7.77e-16
+[PASS] (3.3) L2 error, c=0.3, N=3: max |diff| 4.16e-17
+[PASS] (3.4) sup error is attained, c=0.3, N=7: max |diff| 1.37e-15
+[PASS] (3.3) L2 error, c=0.3, N=7: max |diff| 5.42e-19
+[PASS] Prop 3.4 coefficients, c=1.0: max |diff| 9.60e-17
+[PASS] (3.4) sup error is attained, c=1.0, N=0: max |diff| 0.00e+00
+[PASS] (3.3) L2 error, c=1.0, N=0: max |diff| 0.00e+00
+[PASS] (3.4) sup error is attained, c=1.0, N=3: max |diff| 2.22e-16
+[PASS] (3.3) L2 error, c=1.0, N=3: max |diff| 6.35e-33
+[PASS] (3.4) sup error is attained, c=1.0, N=7: max |diff| 2.22e-16
+[PASS] (3.3) L2 error, c=1.0, N=7: max |diff| 6.35e-33
+[PASS] Prop 3.4 coefficients, c=2.5: max |diff| 2.98e-17
+[PASS] (3.4) sup error is attained, c=2.5, N=0: max |diff| 0.00e+00
+[PASS] (3.3) L2 error, c=2.5, N=0: max |diff| 6.94e-18
+[PASS] (3.4) sup error is attained, c=2.5, N=3: max |diff| 1.73e-17
+[PASS] (3.3) L2 error, c=2.5, N=3: max |diff| 8.13e-20
+[PASS] (3.4) sup error is attained, c=2.5, N=7: max |diff| 1.45e-17
+[PASS] (3.3) L2 error, c=2.5, N=7: max |diff| 2.65e-21
+[PASS] Prop 3.4 coefficients, c=5.0: max |diff| 2.78e-17
+[PASS] (3.4) sup error is attained, c=5.0, N=0: max |diff| 2.78e-17
+[PASS] (3.3) L2 error, c=5.0, N=0: max |diff| 1.73e-18
+[PASS] (3.4) sup error is attained, c=5.0, N=3: max |diff| 1.39e-17
+[PASS] (3.3) L2 error, c=5.0, N=3: max |diff| 2.17e-19
+[PASS] (3.4) sup error is attained, c=5.0, N=7: max |diff| 3.47e-18
+[PASS] (3.3) L2 error, c=5.0, N=7: max |diff| 4.40e-20
+[PASS] (3.1) arctan b_1: max |diff| 1.11e-16
+[PASS] (3.1) Heaviside b_1: max |diff| 0.00e+00
+[PASS] (3.1) arctan b_2: max |diff| 0.00e+00
+[PASS] (3.1) Heaviside b_2: max |diff| 7.27e-18
+[PASS] (3.1) arctan b_3: max |diff| 1.11e-16
+[PASS] (3.1) Heaviside b_3: max |diff| 5.55e-17
+[PASS] (3.1) arctan b_4: max |diff| 2.22e-16
+[PASS] (3.1) Heaviside b_4: max |diff| 8.40e-17
+[PASS] (3.1) arctan b_5: max |diff| 8.33e-17
+[PASS] (3.1) Heaviside b_5: max |diff| 2.78e-17
+[PASS] (3.1) arctan b_6: max |diff| 1.39e-16
+[PASS] (3.1) Heaviside b_6: max |diff| 4.01e-17
+[PASS] Remark 3.3: half-angle sup error, m <= 5: max |diff| 1.56e-04
+[PASS] Prop 3.2: rational partial sum S_5 has sup error pi/2: max |diff| 1.11e-13
+[PASS] Remark 3.3: half-angle sup error, m <= 20: max |diff| 1.95e-04
+[PASS] Prop 3.2: rational partial sum S_20 has sup error pi/2: max |diff| 4.11e-13
+[PASS] Remark 3.3: half-angle sup error, m <= 80: max |diff| 4.27e-05
+[PASS] Prop 3.2: rational partial sum S_80 has sup error pi/2: max |diff| 1.61e-12
+[PASS] Fig. 3: S_20 of arctan has its largest value, above pi/2, near x = 13: 1.7765 at x = 13.34
+[PASS] Fig. 3: S_20 of H has its largest value, above 1, near x = 13: 1.0899 at x = 12.71
+[PASS] Ex. 2: 1/(1+x^4): c_0 = 1/2, even c_n = 0: max |diff| 1.28e-17
+[PASS] Ex. 2: odd ratio 3 - 2 sqrt 2: max |diff| 1.23e-13
+[PASS] Ex. 2: F(w) = (1+w)^4 / (2(1+6w^2+w^4)): max |diff| 6.89e-16
+[PASS] Ex. 3: (1+x^2)^(-1/2) = 2/pi + (4/pi) sum (-1)^(n+1) phi_n/(4n^2-1): max |diff| 1.95e-09
+[PASS] Table 1: n^2 |c_n| -> 1/(2 pi) for (1+x^2)^(-1/2)
+[PASS] Table 1: n^2 |c_n| ~ 0.159 for exp(-|x|)
+[PASS] Sec. 3.2: exp(-x^2) fit exponent about -1.5 n^(2/3) (window maxima, n = 4..76): -1.536
+[PASS] Thm 3.5: a_n(0.5) against the mapped FFT (2^16 samples): max |diff| 1.65e-04
+[PASS] Parseval: sum a_n(0.5)^2 -> 1 - e^(-2 alpha) (4000 terms): sum 0.627086, limit 0.632121
+[PASS] S_N(infinity) = e^(-alpha) L_N(2 alpha), alpha=0.5, N=5: max |diff| 1.67e-16
+[PASS] S_N(infinity) = e^(-alpha) L_N(2 alpha), alpha=0.5, N=17: max |diff| 2.50e-16
+[PASS] Thm 3.5: a_n(1.0) against the mapped FFT (2^16 samples): max |diff| 2.33e-05
+[PASS] Parseval: sum a_n(1.0)^2 -> 1 - e^(-2 alpha) (4000 terms): sum 0.857566, limit 0.864665
+[PASS] S_N(infinity) = e^(-alpha) L_N(2 alpha), alpha=1.0, N=5: max |diff| 5.55e-17
+[PASS] S_N(infinity) = e^(-alpha) L_N(2 alpha), alpha=1.0, N=17: max |diff| 7.37e-18
+[PASS] Thm 3.5: a_n(3.0) against the mapped FFT (2^16 samples): max |diff| 2.05e-04
+[PASS] Parseval: sum a_n(3.0)^2 -> 1 - e^(-2 alpha) (4000 terms): sum 0.985179, limit 0.997521
+[PASS] S_N(infinity) = e^(-alpha) L_N(2 alpha), alpha=3.0, N=5: max |diff| 5.55e-17
+[PASS] S_N(infinity) = e^(-alpha) L_N(2 alpha), alpha=3.0, N=17: max |diff| 0.00e+00
+[PASS] cos x = (1/e)(1 + 2 phi_1 + 0 phi_2 - 2/3 phi_3 + 2/3 phi_4 - 2/5 phi_5 ...): max |diff| 1.11e-16
+[PASS] Fig. 4: cos x, N = 10: the error first reaches 0.1 at |x| = 1.6: 1.602
+[PASS] Fig. 4: cos x, N = 40: the error first reaches 0.1 at |x| = 3.8: 3.842
+[PASS] (3.6) envelope constant 2^(1/4)/sqrt(pi) = 0.671: 0.6709
+[PASS] Ex. 8: a_3(0.6340) = 0, a_4 != 0: a_4 = 0.1231
+[PASS] Ex. 8: a_3(2.3660) = 0, a_4 != 0: a_4 = -0.3033
+
+== Section 4: mapped FFT ==
+[PASS] (4.1) aliasing, M=8, n=-3: max |diff| 2.02e-16
+[PASS] (4.1) aliasing, M=8, n=-2: max |diff| 1.57e-16
+[PASS] (4.1) aliasing, M=8, n=-1: max |diff| 2.88e-16
+[PASS] (4.1) aliasing, M=8, n=0: max |diff| 1.57e-16
+[PASS] (4.1) aliasing, M=8, n=1: max |diff| 2.24e-16
+[PASS] (4.1) aliasing, M=8, n=2: max |diff| 1.94e-16
+[PASS] (4.1) aliasing, M=8, n=3: max |diff| 1.53e-16
+[PASS] (4.1) aliasing, M=9, n=-3: max |diff| 3.55e-16
+[PASS] (4.1) aliasing, M=9, n=-2: max |diff| 3.53e-16
+[PASS] (4.1) aliasing, M=9, n=-1: max |diff| 3.66e-16
+[PASS] (4.1) aliasing, M=9, n=0: max |diff| 3.86e-16
+[PASS] (4.1) aliasing, M=9, n=1: max |diff| 3.33e-16
+[PASS] (4.1) aliasing, M=9, n=2: max |diff| 2.79e-16
+[PASS] (4.1) aliasing, M=9, n=3: max |diff| 2.78e-16
+[PASS] Table 2, L=1, M=32: E^al of (4.4) equals the sum of the per-mode errors of (4.4)
+[PASS] Table 2, L=1, M=32: max, A = 1.25e-5, 7.52e-5: max 1.253e-5, A 7.518e-5, T 0.00128456, T+A 0.00135974
+[PASS] (4.4) per-mode aliasing error, float64, M=32: max |diff| 1.85e-17
+[PASS] (4.2) is an equality at infinity, M=32: max |diff| 8.46e-17
+[PASS] Table 2, L=1, M=64: E^al of (4.4) equals the sum of the per-mode errors of (4.4)
+[PASS] Table 2, L=1, M=64: max, A = 2.90e-11, 1.74e-10: max 2.904e-11, A 1.743e-10, T 0.00128456, T+A 0.00128456
+[PASS] (4.4) per-mode aliasing error, float64, M=64: max |diff| 2.11e-17
+[PASS] (4.2) is an equality at infinity, M=64: max |diff| 4.49e-17
+[PASS] Table 2, L=1, M=128: E^al of (4.4) equals the sum of the per-mode errors of (4.4)
+[PASS] Table 2, L=1, M=128: max, A = 1.56e-22, 9.36e-22: max 1.56e-22, A 9.361e-22, T 0.00128456, T+A 0.00128456
+[PASS] (4.2) is an equality at infinity, M=128: max |diff| 3.06e-17
+[INFO] Table 2 row M=32: T = 0.0012845578, A = 7.5179013e-5, T + A = 0.0013597368
+[PASS] text: E^tr_12 = 1.2846e-3
+[PASS] Table 2 measured, L=1.0, M=32: 0.00136: 1.35974e-03
+[PASS] Table 2 measured, L=1.0, M=64: 0.001285: 1.28456e-03
+[PASS] Table 2 measured, L=1.0, M=128: 0.001285: 1.28456e-03
+[PASS] Table 2 measured, L=5.0, M=128: 6e-17: 5.68510e-17
+[PASS] Sec. 4.3: with L = 5, f = (1 + phi_1(x/5))/10: max |diff| 2.78e-17
+[PASS] Fig. 5: outermost node L cot(pi/(2M)), M=16: max |diff| 1.95e-14
+[PASS] Ex. 5: N=4, M=32: 1e-13 < error < 1e-3 and float64 agrees: 4.395e-05
+[PASS] Ex. 5: N=4, M=64: 1e-13 < error < 1e-3 and float64 agrees: 7.159e-08
+[PASS] Ex. 5: N=4, M=128: 1e-13 < error < 1e-3 and float64 agrees: 1.893e-13
+[PASS] Ex. 5: N=8, M=32: 1e-13 < error < 1e-3 and float64 agrees: 8.496e-05
+[PASS] Ex. 5: N=8, M=64: 1e-13 < error < 1e-3 and float64 agrees: 1.384e-07
+[PASS] Ex. 5: N=8, M=128: 1e-13 < error < 1e-3 and float64 agrees: 3.660e-13
+[PASS] Ex. 5: N=12, M=32: 1e-13 < error < 1e-3 and float64 agrees: 1.837e-04
+[PASS] Ex. 5: N=12, M=64: 1e-13 < error < 1e-3 and float64 agrees: 2.993e-07
+[PASS] Ex. 5: N=12, M=128: 1e-13 < error < 1e-3 and float64 agrees: 7.915e-13
+[PASS] Ex. 5: with L = 10 the aliasing error is at roundoff level, M=32: max |diff| 5.52e-18
+[PASS] Ex. 5: with L = 10 the aliasing error is at roundoff level, M=64: max |diff| 4.34e-18
+[PASS] Ex. 5: with L = 10 the aliasing error is at roundoff level, M=128: max |diff| 3.84e-18
+[PASS] Ex. 6: without the phase step, c_0 is multiplied by exp(i n pi theta_0): max |diff| 0.00e+00
+[PASS] Ex. 6: without the phase step, c_5 is multiplied by exp(i n pi theta_0): max |diff| 2.29e-16
+[PASS] Ex. 6: without the phase step, c_32 is multiplied by exp(i n pi theta_0): max |diff| 0.00e+00
+
+== Section 5: unweighted space and Hilbert transform ==
+[PASS] rho_n orthonormal in L^2(R): max |diff| 1.11e-16
+[PASS] conj(rho_n) = rho_(-n-1): max |diff| 6.21e-17
+[PASS] (5.2) sqrt(pi) rho_0(0.7) as a Laguerre integral: max |diff| 1.11e-16
+[PASS] (5.2) sqrt(pi) rho_2(-1.3) as a Laguerre integral: max |diff| 1.14e-16
+[PASS] (5.2) sqrt(pi) rho_5(2.0) as a Laguerre integral: max |diff| 6.21e-17
+[PASS] generating function: sum z^n (-1)^n sqrt(pi) rho_n = 1/((1-ix)+z(1+ix)), z=0.3, x=0.4: max |diff| 1.39e-16
+[PASS] generating function: sum z^n (-1)^n sqrt(pi) rho_n = 1/((1-ix)+z(1+ix)), z=0.3, x=-2.0: max |diff| 7.85e-17
+[PASS] generating function: sum z^n (-1)^n sqrt(pi) rho_n = 1/((1-ix)+z(1+ix)), z=(-0.2+0.1j), x=0.4: max |diff| 4.00e-16
+[PASS] generating function: sum z^n (-1)^n sqrt(pi) rho_n = 1/((1-ix)+z(1+ix)), z=(-0.2+0.1j), x=-2.0: max |diff| 2.78e-17
+[PASS] Ex. 9: gamma_1/(1+x^2) = (sqrt(pi)/2)(rho_n + rho_(n-1)): max |diff| 1.57e-16
+[PASS] Ex. 9: c_1(e^(i 0.6 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 0.00e+00
+[PASS] Ex. 9: c_1(e^(i 2.0 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 0.00e+00
+[PASS] Ex. 9: gamma_2/(1+x^2) = (sqrt(pi)/2)(rho_n + rho_(n-1)): max |diff| 2.22e-16
+[PASS] Ex. 9: c_2(e^(i 0.6 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 0.00e+00
+[PASS] Ex. 9: c_2(e^(i 2.0 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 0.00e+00
+[PASS] Ex. 9: gamma_3/(1+x^2) = (sqrt(pi)/2)(rho_n + rho_(n-1)): max |diff| 3.51e-16
+[PASS] Ex. 9: c_3(e^(i 0.6 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 0.00e+00
+[PASS] Ex. 9: c_3(e^(i 2.0 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 2.78e-17
+[PASS] Ex. 9: gamma_4/(1+x^2) = (sqrt(pi)/2)(rho_n + rho_(n-1)): max |diff| 4.00e-16
+[PASS] Ex. 9: c_4(e^(i 0.6 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 1.39e-17
+[PASS] Ex. 9: c_4(e^(i 2.0 x)) = (-1)^n e^(-alpha)(L_n - L_(n-1))(2 alpha) = a_n: max |diff| 5.55e-17
+[PASS] rho_0 rho_0 = (rho_(n+k) + rho_(n+k+1))/(2 sqrt pi): max |diff| 3.93e-17
+[PASS] rho_2 rho_3 = (rho_(n+k) + rho_(n+k+1))/(2 sqrt pi): max |diff| 3.93e-17
+[PASS] rho_-2 rho_1 = (rho_(n+k) + rho_(n+k+1))/(2 sqrt pi): max |diff| 2.10e-17
+[PASS] rho_-3 rho_-1 = (rho_(n+k) + rho_(n+k+1))/(2 sqrt pi): max |diff| 5.72e-17
+[PASS] rho_0' tridiagonal formula: max |diff| 4.07e-11
+[PASS] rho_2' tridiagonal formula: max |diff| 4.06e-11
+[PASS] rho_-3' tridiagonal formula: max |diff| 9.75e-11
+[PASS] Thm 5.1: Phi_0 = V_n(u)/(1+x^2), Phi_1 = x W_n(u)/(1+x^2): max |diff| 1.24e-16
+[PASS] Thm 5.1: Phi_2 = V_n(u)/(1+x^2), Phi_3 = x W_n(u)/(1+x^2): max |diff| 1.24e-16
+[PASS] Thm 5.1: Phi_4 = V_n(u)/(1+x^2), Phi_5 = x W_n(u)/(1+x^2): max |diff| 2.22e-16
+[PASS] Thm 5.1: Phi_6 = V_n(u)/(1+x^2), Phi_7 = x W_n(u)/(1+x^2): max |diff| 3.85e-16
+[PASS] Phi_0..Phi_3 explicit: max |diff| 1.11e-16
+[PASS] V_1 = 2u - 1, W_1 = 2u + 1: max |diff| 2.22e-16
+[PASS] (5.4) H Phi_0 at x = -2.0: max |diff| 6.66e-16
+[PASS] (5.4) H Phi_1 at x = -2.0: max |diff| 2.78e-17
+[PASS] (5.4) H Phi_2 at x = -2.0: max |diff| 5.55e-17
+[PASS] (5.4) H Phi_3 at x = -2.0: max |diff| 0.00e+00
+[PASS] H[(1+x^2)^-2](-2.0) = x(x^2+3)/(2(1+x^2)^2): max |diff| 1.72e-15
+[PASS] (5.4) H Phi_0 at x = 0.3: max |diff| 5.55e-17
+[PASS] (5.4) H Phi_1 at x = 0.3: max |diff| 0.00e+00
+[PASS] (5.4) H Phi_2 at x = 0.3: max |diff| 2.22e-16
+[PASS] (5.4) H Phi_3 at x = 0.3: max |diff| 4.44e-16
+[PASS] H[(1+x^2)^-2](0.3) = x(x^2+3)/(2(1+x^2)^2): max |diff| 4.44e-16
+[PASS] (5.4) H Phi_0 at x = 4.0: max |diff| 3.11e-15
+[PASS] (5.4) H Phi_1 at x = 4.0: max |diff| 2.08e-17
+[PASS] (5.4) H Phi_2 at x = 4.0: max |diff| 8.33e-17
+[PASS] (5.4) H Phi_3 at x = 4.0: max |diff| 5.55e-17
+[PASS] H[(1+x^2)^-2](4.0) = x(x^2+3)/(2(1+x^2)^2): max |diff| 2.40e-13
+[PASS] (1+x^2)^-2 = (3/4) Phi_0 + (1/4) Phi_2: max |diff| 1.11e-16
+[PASS] Ex. 10: FFT Hilbert transform of (1+x^2)^-2 exact for M=4: max |diff| 1.20e-16
+[PASS] Ex. 10: FFT Hilbert transform of (1+x^2)^-2 exact for M=6: max |diff| 1.78e-16
+[PASS] Ex. 10: FFT Hilbert transform of (1+x^2)^-2 exact for M=8: max |diff| 1.42e-16
+[PASS] Ex. 10: FFT Hilbert transform of (1+x^2)^-2 exact for M=16: max |diff| 2.44e-16
+[PASS] Ex. 10: FFT Hilbert transform of (1+x^2)^-2 exact for M=64: max |diff| 1.42e-16
+[INFO] Ex. 10: e^(-x^2) errors {16: '3.03e-03', 32: '5.88e-05', 64: '2.21e-07', 128: '8.93e-12'}
+[PASS] Ex. 10: about 3e-3 at M=16 and 9e-12 at M=128
+[PASS] Ex. 10: the computed transform of a real function is real up to roundoff: 1.3e-16
+[PASS] Dawson check: H[e^(-x^2)](1.3) by quadrature = (2/sqrt(pi)) D(1.3): max |diff| 1.11e-16
+
+== Section 6: other weights ==
+[PASS] Ex. 12: sin(k pi Theta) = 0 outside the window, k=1
+[PASS] Ex. 12: sin(k pi Theta) = 0 outside the window, k=2
+[PASS] Ex. 12: sin(k pi Theta) = 0 outside the window, k=3
+[PASS] Ex. 12: sin(k pi Theta) = 0 outside the window, k=4
+[PASS] Ex. 12: sin(k pi Theta) = 0 outside the window, k=5
+[PASS] Ex. 13: int omega_h = 2
+[PASS] Ex. 13: omega_h ~ 6/(pi x^4)
+[PASS] Thm 6.2: orthogonality for (a, b, q, q') = (0, -1, 0, 1): max |diff| 2.93e-16
+[PASS] Thm 6.2: orthogonality for (a, b, q, q') = (0, 0, 1, 1): max |diff| 3.39e-16
+[PASS] Thm 6.2: orthogonality for (a, b, q, q') = (0.7, 0.3, 2, 2): max |diff| 4.77e-12
+[PASS] Thm 6.2: orthogonality for (a, b, q, q') = (1, -1, 1, 1): max |diff| 3.08e-16
+[PASS] Thm 6.2: orthogonality for (a, b, q, q') = (0, -2, 0, 1): max |diff| 8.05e-14
+[PASS] Table 3: row 1 is the last row with (a, b, q, q') = (0, -1, 0, 1)
+[PASS] Table 3: row 2 is the last row with (a, b, q, q') = (0, 0, 1, 1)
+[PASS] Table 3: row 3 is the last row with (a, b, q, q') = (0, -s, 0, 1), s = 2
+[PASS] Table 3: row 3 is the last row with (a, b, q, q') = (0, -s, 0, 1), s = 7/4
+[PASS] Table 3 rows 1-2: chi_k are constant multiples of phi_n, psi_(n+1), Phi_2n, Phi_2n+1 (n=0): [np.True_, np.True_, np.True_, np.True_]
+[PASS] Table 3 rows 1-2: chi_k are constant multiples of phi_n, psi_(n+1), Phi_2n, Phi_2n+1 (n=1): [np.True_, np.True_, np.True_, np.True_]
+[PASS] Table 3 rows 1-2: chi_k are constant multiples of phi_n, psi_(n+1), Phi_2n, Phi_2n+1 (n=2): [np.True_, np.True_, np.True_, np.True_]
+[PASS] Table 3 rows 1-2: chi_k are constant multiples of phi_n, psi_(n+1), Phi_2n, Phi_2n+1 (n=3): [np.True_, np.True_, np.True_, np.True_]
+[PASS] Ex. 14: dropping powers below 1: L2 error of e^(-x^2) decreases with m = 2, 6, 10: 2.7e-02, 3.9e-03, 5.4e-04
+[PASS] Ex. 14: dropping powers below 2: L2 error of e^(-x^2) decreases with m = 2, 6, 10: 3.4e-02, 2.3e-03, 3.2e-04
+
+all checks passed
