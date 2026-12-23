@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25555582.svg)](https://doi.org/10.5281/zenodo.25555582)
+
 # Rational Fourier series on the real line: code
 
 Code for the article
