@@ -270,4 +270,4 @@
 [PASS] Ex. 14: dropping powers below 1: L2 error of e^(-x^2) decreases with m = 2, 6, 10: 2.7e-02, 3.9e-03, 5.4e-04
 [PASS] Ex. 14: dropping powers below 2: L2 error of e^(-x^2) decreases with m = 2, 6, 10: 3.4e-02, 2.3e-03, 3.2e-04
 
-all checks passed
+all 260 checks passed

@@ -33,8 +33,8 @@ coef = {k: np.abs(mapped_fft(f, M)(n)) for k, f in targets.items()}
 
 # geometric
 c = coef["1/(1+x^4)"]
-print("1/(1+x^4): even coefficients n = 2..20 max", np.max(c[2:21:2]))
-print("1/(1+x^4): ratios |c_(n+2)/c_n| for odd n = 1..11:", c[3:14:2] / c[1:12:2], " 3-2sqrt2 =", 3 - 2 * np.sqrt(2))
+print(f"1/(1+x^4): even coefficients n = 2..20 max {np.max(c[2:21:2]):.1e}")
+print("1/(1+x^4): ratios |c_(n+2)/c_n| for odd n = 1..11:", ", ".join(f"{v:.8f}" for v in c[3:14:2] / c[1:12:2]), f" (3 - 2 sqrt 2 = {3 - 2 * np.sqrt(2):.8f})")
 # stretched exponential: fit log|c| = -A n^(2/3) + B log n + C on window maxima
 for name, p in [("exp(-x^2)", 2 / 3), ("sech x", 1 / 2)]:
     c = coef[name]
@@ -48,13 +48,13 @@ for name, p in [("exp(-x^2)", 2 / 3), ("sech x", 1 / 2)]:
 for name in ["(1+x^2)^(-1/2)", "exp(-|x|)"]:
     c = coef[name]
     print(f"{name}: n^2 |c_n| (window max) at n = 50, 100, 200, 300:",
-          [round(window_max(c, k, 2) * k**2, 4) for k in (50, 100, 200, 300)])
+          ", ".join(f"{window_max(c, k, 2) * k**2:.4f}" for k in (50, 100, 200, 300)))
 
 # closed forms: arctan b_n = (-1)^(n+1)/n; cos x: a_n(1)
 # window of one oscillation period 2 pi sqrt(n/2) of cos(2 sqrt(2n) - 3 pi/4)
 print("cos x: n^(3/4)|a_n(1)| max over one period from n = 100, 1000:",
-      [round(np.max(np.abs(trig_a(np.arange(k, k + int(2 * np.pi * np.sqrt(k / 2)) + 1), 1.0))) * k**0.75, 4) for k in (100, 1000)],
-      " (2^(1/4)/sqrt(pi) =", round(2**0.25 / np.sqrt(np.pi), 4), ")")
+      ", ".join(f"{np.max(np.abs(trig_a(np.arange(k, k + int(2 * np.pi * np.sqrt(k / 2)) + 1), 1.0))) * k**0.75:.4f}" for k in (100, 1000)),
+      f" (2^(1/4)/sqrt(pi) = {2**0.25 / np.sqrt(np.pi):.4f})")
 
 # ---------------------------------------------------------------------------
 print("\n== Remark 3.3 (Section 3.3): arctan, rational basis vs Boyd's half-angle cosines (sup over x) ==")

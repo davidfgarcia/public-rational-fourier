@@ -1,7 +1,7 @@
 """Checks every formula, number and exercise answer of the paper
 "Rational Fourier series on the real line".
 
-Run: python3 check_paper.py      (prints PASS/FAIL per check; exit status 1 on any failure)
+Run: python3 check_paper.py      (prints PASS/FAIL per check and, last, "all N checks passed"; exit status 1 on any failure)
 Needs numpy, scipy, mpmath.  Section, equation, theorem, table, figure and exercise ("Ex.")
 numbers are those of the paper.
 """
@@ -18,9 +18,11 @@ from scipy.special import dawsn, eval_genlaguerre, eval_jacobi, eval_laguerre
 from rfb import Phi, cauchy_c, evaluate, gamma, hilbert_fft, mapped_fft, midpoint_grid, phi, psi, rho, trig_a
 
 FAIL = []
+COUNT = [0]
 
 
 def check(name, got, want, atol=0.0, rtol=0.0):
+    COUNT[0] += 1
     got = np.asarray(got, dtype=complex)
     want = np.asarray(want, dtype=complex)
     diff = float(np.max(np.abs(got - want)))
@@ -31,6 +33,7 @@ def check(name, got, want, atol=0.0, rtol=0.0):
 
 
 def true(name, cond, detail=""):
+    COUNT[0] += 1
     print(f"[{'PASS' if cond else 'FAIL'}] {name}" + (f": {detail}" if detail else ""))
     if not cond:
         FAIL.append(name)
@@ -427,8 +430,8 @@ for K in (1, 2):
 
 print()
 if FAIL:
-    print(f"{len(FAIL)} check(s) FAILED:")
+    print(f"{len(FAIL)} of {COUNT[0]} checks FAILED:")
     for f in FAIL:
         print("  -", f)
     sys.exit(1)
-print("all checks passed")
+print(f"all {COUNT[0]} checks passed")

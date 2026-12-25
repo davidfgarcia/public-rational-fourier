@@ -9,6 +9,17 @@ Code for the article
 It holds a small reference implementation of the algorithms of the article and the scripts that
 compute and check every number, table and figure in it.
 
+## Quick start
+
+    pip install -r requirements.txt
+    cd code
+    python3 check_paper.py        # checks every formula and number; ends with "all 260 checks passed"
+    python3 paper_numbers.py      # prints the numbers of the tables, captions and exercises
+    python3 make_figures.py       # draws Figures 1–5 into ../figures
+
+The scripts take no options and need no data files, no network access and no LaTeX. Each runs in
+a few seconds. They need Python 3.10 or later.
+
 ## Contents
 
 | Path | What it is |
@@ -16,39 +27,47 @@ compute and check every number, table and figure in it.
 | [`code/rfb.py`](code/rfb.py) | Reference implementation: the basis functions φ_n, ψ_n, γ_n (§2) and ρ_n, Φ_k (§5), the closed-form coefficients of §3, the mapped FFT of §4 and the FFT Hilbert transform of §5.4. |
 | [`code/check_paper.py`](code/check_paper.py) | Checks the formulas, the numbers and the numerical exercise answers of the article (260 checks). |
 | [`code/paper_numbers.py`](code/paper_numbers.py) | Computes the numbers in the text that are not closed forms: Tables 1 and 2, Remark 3.3, the captions of Figures 3 and 4, Exercises 5 and 10. |
-| [`code/make_figures.py`](code/make_figures.py) | Draws Figures 1–5. With `--journal` it draws them for a journal page: 5.125 in wide, every line at least 1 pt thick. |
+| [`code/make_figures.py`](code/make_figures.py) | Draws Figures 1–5. |
 | [`outputs/`](outputs) | What [`check_paper.py`](code/check_paper.py) and [`paper_numbers.py`](code/paper_numbers.py) printed when the article was prepared: [`check_paper.txt`](outputs/check_paper.txt), [`paper_numbers.txt`](outputs/paper_numbers.txt). |
-| [`figures/`](figures) | The figures as they appear in the preprint: [`basis.pdf`](figures/basis.pdf) (Figure 1), [`decay.pdf`](figures/decay.pdf) (Figure 2), [`arctan_heaviside.pdf`](figures/arctan_heaviside.pdf) (Figure 3), [`trig.pdf`](figures/trig.pdf) (Figure 4), [`fft.pdf`](figures/fft.pdf) (Figure 5). |
-| [`figures_journal/`](figures_journal) | The same five figures in the journal layout (`make_figures.py --journal`): [`basis.pdf`](figures_journal/basis.pdf), [`decay.pdf`](figures_journal/decay.pdf), [`arctan_heaviside.pdf`](figures_journal/arctan_heaviside.pdf), [`trig.pdf`](figures_journal/trig.pdf), [`fft.pdf`](figures_journal/fft.pdf). The curves are the same; lines are thicker, and one legend of Figure 5 is placed differently. |
+| [`figures/`](figures) | The figures as they appear in the article: [`basis.pdf`](figures/basis.pdf) (Figure 1), [`decay.pdf`](figures/decay.pdf) (Figure 2), [`arctan_heaviside.pdf`](figures/arctan_heaviside.pdf) (Figure 3), [`trig.pdf`](figures/trig.pdf) (Figure 4), [`fft.pdf`](figures/fft.pdf) (Figure 5). |
 
 Section, equation, theorem, table, figure and exercise numbers in the scripts and in their output
 are those of the article.
 
-## Running the scripts
+## What to expect
 
-    pip install -r requirements.txt
-    cd code
-    python3 check_paper.py        # PASS or FAIL for each check; exit status 1 if any check fails
-    python3 paper_numbers.py
-    python3 make_figures.py       # rewrites ../figures/*.pdf
-    python3 make_figures.py --journal   # rewrites ../figures_journal/*.pdf
+**[`check_paper.py`](code/check_paper.py)** prints one line for each check, `[PASS]` or `[FAIL]`, with the place in the
+article that it checks, for example
 
-The scripts need Python 3 with numpy (2.0 or later), scipy, matplotlib and mpmath; each runs in a
-few seconds. They were last run with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2
-and mpmath 1.4.1.
+    [PASS] Sec. 5.3: distance from Phi_1 to the integrable functions of R_2 = sqrt(pi/(2(n+1))): max |diff| 1.11e-16
+
+The last line reads `all 260 checks passed`, and the exit status is 0. If a check fails, the
+failed checks are listed at the end and the exit status is 1.
+
+**[`paper_numbers.py`](code/paper_numbers.py)** prints the numbers quoted in the article, under headings that name the
+table, remark, caption or exercise.
+
+**[`make_figures.py`](code/make_figures.py)** rewrites the five files of [`figures/`](figures). Each is 5.125 in wide, the
+text width of the article, and no line in it is thinner than 1 pt.
 
 To compare a run with the expected output:
 
     python3 check_paper.py | diff - ../outputs/check_paper.txt
     python3 paper_numbers.py | diff - ../outputs/paper_numbers.txt
+    git status --short ../figures        # after make_figures.py: no output means identical files
 
-Most checks print a difference at the level of roundoff, so its last digits can change from one
-machine to another. What matters is that every line says `PASS` and that the last line reads
-`all checks passed`. The numbers printed by [`paper_numbers.py`](code/paper_numbers.py) should agree with the expected
-ones to the digits quoted in the article.
+On the first set of versions listed below these show no difference. On another machine or with
+other versions, differences at the level of roundoff are normal: the last digits of a `max |diff|`,
+or of a printed error near 1e-16, can change; the figure files can differ in their bytes, and a
+tick or a label can differ.
+What matters is that every check says `PASS`, that the numbers of [`paper_numbers.py`](code/paper_numbers.py) agree to
+the digits quoted in the article, and that the figures show the same curves.
 
-[`make_figures.py`](code/make_figures.py) draws the same curves as the files in [`figures/`](figures) and, with `--journal`, in [`figures_journal/`](figures_journal); the position of the labels can
-differ by a fraction of a point from one matplotlib installation to another.
+Tested in December 2026 with Python 3.13.18, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2 and
+mpmath 1.4.1 (what `pip install -r requirements.txt` then installed), and with Python 3.10.20 and
+numpy 2.0.2, scipy 1.13.1, matplotlib 3.9.0 and mpmath 1.3.0, the oldest versions that the
+requirements allow. With the oldest versions all 260 checks pass, one roundoff-level line of each
+output differs in its last digits, and matplotlib chooses some axis ticks differently.
 
 ## Using the implementation
 
@@ -63,6 +82,12 @@ differ by a fraction of a point from one matplotlib installation to another.
     print(np.max(np.abs(S - f(x))))
 
     Hf = hilbert_fft(f, 64, x).real        # Hilbert transform of f at the points x (§5.4)
+
+## Versions
+
+Release v1.0.0 is the code that version 1 of the arXiv preprint cites; its figures are those of
+the preprint. Later releases follow the article: they check the material added since, and draw
+the same curves with thicker lines.
 
 ## Generative AI
 
