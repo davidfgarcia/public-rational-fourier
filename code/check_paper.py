@@ -15,7 +15,7 @@ from scipy import integrate
 from scipy.special import beta as beta_fn
 from scipy.special import dawsn, eval_genlaguerre, eval_jacobi, eval_laguerre
 
-from rfb import Phi, cauchy_c, gamma, hilbert_fft, mapped_fft, midpoint_grid, phi, psi, rho, trig_a
+from rfb import Phi, cauchy_c, evaluate, gamma, hilbert_fft, mapped_fft, midpoint_grid, phi, psi, rho, trig_a
 
 FAIL = []
 
@@ -47,6 +47,28 @@ def lag1(N, s):
     for k in range(1, N - 1):
         L.append(((2 * k + 2 - s) * L[k] - (k + 1) * L[k - 1]) / (k + 1))
     return L[:N]
+
+
+def lag_exact(beta, s, N):
+    """L^{(beta)}_0(s), ..., L^{(beta)}_N(s) for integers beta, s, as exact fractions (three-term recurrence)."""
+    L = [Fr(1), Fr(1 + beta - s)]
+    for k in range(1, N):
+        L.append(((2 * k + 1 + beta - s) * L[k] - (k + beta) * L[k - 1]) / (k + 1))
+    return L
+
+
+def dist_ls(nq):
+    """Distance in L^2(R) from Phi_1 to {P/(1+x^2)^(n+1): deg P <= 2n}, by least squares on the monomials x^k/(1+x^2)^(n+1)."""
+    with mp.workdps(50):
+        p, K = nq + 1, 2 * nq + 1
+        mom = lambda m, q: mp.beta(mp.mpf(m + 1) / 2, q - mp.mpf(m + 1) / 2) if m % 2 == 0 else mp.mpf(0)  # int_R x^m (1+x^2)^(-q) dx
+        G = mp.matrix(K, K)
+        b = mp.matrix(K, 1)
+        for i in range(K):
+            b[i] = mom(i + 1, p + 1)
+            for j in range(K):
+                G[i, j] = mom(i + j, 2 * p)
+        return float(mp.sqrt(mp.pi / 2 - (b.T * mp.lu_solve(G, b))[0]))
 
 
 def ip(f, g):
@@ -130,6 +152,19 @@ check("Sec. 3.5: sin x/(1+x^2) has c_n = (a_(n-1) + 2 a_n + a_(n+1))/(8i), n >= 
 nq = np.arange(900, 1101)
 envq = np.max(nq**1.75 * np.abs(trig_a(nq - 1, 1.0) + 2 * trig_a(nq, 1.0) + trig_a(nq + 1, 1.0)) / 8)
 check("Sec. 3.5: these c_n decay like n^(-7/4), envelope constant 2^(1/4)/(4 sqrt(pi)) = 0.1677", envq, 2**0.25 / (4 * np.sqrt(np.pi)), rtol=1e-2)
+L1e, L3e = lag_exact(1, 2, 400), lag_exact(3, 2, 400)  # exact rational values at s = 2
+ae = [None] + [Fr((-1) ** (k + 1) * 2, k) * L1e[k - 1] for k in range(1, 401)]  # e a_k(1)
+true("Sec. 3.5: c_n = (-1)^n L^(3)_(n-2)(2) / (i e (n-1) n (n+1)) for 2 <= n < 400, in exact arithmetic",
+     all((ae[k - 1] + 2 * ae[k] + ae[k + 1]) / 8 == Fr((-1) ** k, (k - 1) * k * (k + 1)) * L3e[k - 2] for k in range(2, 400)))
+nq = np.arange(2, 20001)
+cabs = np.abs(trig_a(nq - 1, 1.0) + 2 * trig_a(nq, 1.0) + trig_a(nq + 1, 1.0)) / 8
+tail = lambda N: 2 * (cabs[nq > N].sum() + 0.17 * 20000**-0.75 / 0.75)  # 2 sum_{n > N} |c_n|; beyond 20000 by the envelope
+true("Sec. 3.5: sum |c_n| converges for sin x/(1+x^2): the terms beyond n = 2000 add less than 1e-3",
+     cabs[nq > 2000].sum() + 0.17 * 20000**-0.75 / 0.75 < 1e-3, f"sum over 2 <= n <= 2000: {cabs[nq <= 2000].sum():.5f}, beyond: < {cabs[nq > 2000].sum() + 0.17 * 20000**-0.75 / 0.75:.1e}")
+thu, xu = midpoint_grid(8192)
+eu = [np.max(np.abs(np.sin(xu) / (1 + xu**2) - evaluate(cs, N, xu).real)) for N in (10, 50, 200, 1000)]
+true("Sec. 3.5: the partial sums of sin x/(1+x^2) converge uniformly: sup error at N = 10, 50, 200, 1000 decreases and is at most 2 sum_{n>N} |c_n|",
+     all(e1 > e2 for e1, e2 in zip(eu, eu[1:])) and all(e <= tail(N) for e, N in zip(eu, (10, 50, 200, 1000))), ", ".join(f"{e:.1e}" for e in eu))
 # Table 1 rates
 cq = mapped_fft(lambda s: 1 / (1 + s**4), 2**12)
 check("Ex. 2: 1/(1+x^4): c_0 = 1/2, even c_n = 0", np.array([cq(0)] + [cq(k) for k in range(2, 21, 2)]), np.array([0.5] + [0] * 10), atol=1e-15)
@@ -274,8 +309,9 @@ check("Phi_0..Phi_3 explicit", np.array([Phi(k, x) for k in range(4)]),
 check("V_1 = 2u - 1, W_1 = 2u + 1", [eval_jacobi(1, -0.5, 0.5, 0.3) / eval_jacobi(1, -0.5, 0.5, 1.0), 3 * eval_jacobi(1, 0.5, -0.5, 0.3) / eval_jacobi(1, 0.5, -0.5, 1.0)], [2 * 0.3 - 1, 2 * 0.3 + 1], atol=1e-14)
 # Section 5.3: tails of the Phi_k, distance from Phi_1 to the integrable functions of R_n, explicit sequence
 for j in range(4):
-    check(f"Sec. 5.3: x^2 Phi_{2 * j}(x) -> (-1)^j (2j+1) and x Phi_{2 * j + 1}(x) -> (-1)^j at infinity", [1e14 * Phi(2 * j, 1e7), 1e7 * Phi(2 * j + 1, 1e7)],
-          [(-1) ** j * (2 * j + 1), (-1) ** j], atol=1e-6)
+    check(f"Sec. 5.3: x^2 Phi_{2 * j}(x) -> (-1)^j (2j+1) and x Phi_{2 * j + 1}(x) -> (-1)^j at +infinity and at -infinity",
+          [1e14 * Phi(2 * j, 1e7), 1e7 * Phi(2 * j + 1, 1e7), 1e14 * Phi(2 * j, -1e7), -1e7 * Phi(2 * j + 1, -1e7)],
+          [(-1) ** j * (2 * j + 1), (-1) ** j] * 2, atol=1e-6)
 for nq in (0, 1, 2, 5):
     mu = -((-1.0) ** np.arange(nq + 1)) / (nq + 1)
     mu[0] += 1  # projection of (1, 0, ..., 0) on the hyperplane sum (-1)^j mu_j = 0
@@ -283,6 +319,8 @@ for nq in (0, 1, 2, 5):
     dq = np.sqrt(integrate.quad(lambda s: (Phi(1, s) - Rq(s)) ** 2, -np.inf, np.inf, limit=400)[0])
     check(f"Sec. 5.3: distance from Phi_1 to the integrable functions of R_{nq} = sqrt(pi/(2(n+1)))", dq, np.sqrt(np.pi / (2 * (nq + 1))), atol=1e-8)
     true(f"Sec. 5.3: that closest function is integrable (x R(x) -> 0), n = {nq}", abs(1e6 * Rq(1e6)) < 1e-5)
+check("Sec. 5.3: the same distance by least squares over all P of degree <= 2n (no use of the Phi_k), n = 0, 1, 2, 5, 10",
+      [dist_ls(nq) for nq in (0, 1, 2, 5, 10)], [np.sqrt(np.pi / (2 * (nq + 1))) for nq in (0, 1, 2, 5, 10)], atol=1e-12)
 eq = [integrate.quad(lambda s: (Phi(1, s) * (s**2 / (1 + s**2)) ** m) ** 2, -np.inf, np.inf, limit=400)[0] for m in (1, 5, 40)]
 check("Sec. 5.3: ||Phi_1 - Phi_1[1 - (x^2/(1+x^2))^m]||^2 = B(2m + 3/2, 1/2), m = 1, 5, 40", eq, [beta_fn(2 * m + 1.5, 0.5) for m in (1, 5, 40)], rtol=1e-8)
 true("Sec. 5.3: these errors decrease to zero like m^(-1/4)", eq[0] > eq[1] > eq[2] and abs(eq[2] / np.sqrt(np.pi / 80) - 1) < 0.02, ", ".join(f"{np.sqrt(e):.4f}" for e in eq))
@@ -302,8 +340,9 @@ for x0 in (-2.0, 0.3, 4.0):
     check(f"H[(1+x^2)^-2]({x0}) = x(x^2+3)/(2(1+x^2)^2)", hilbert(lambda s: (1 + s**2) ** -2, x0), x0 * (x0**2 + 3) / (2 * (1 + x0**2) ** 2), atol=1e-8)
 check("(1+x^2)^-2 = (3/4) Phi_0 + (1/4) Phi_2", (1 + x**2) ** -2, 0.75 * Phi(0, x) + 0.25 * Phi(2, x), atol=1e-15)
 # Exercise 10, by hand: (1+x^2)^-3
-check("Ex. 10: V_2 = 4u^2 - 2u - 1, W_2 = 4u^2 + 2u - 1", [eval_jacobi(2, -0.5, 0.5, 0.3) / eval_jacobi(2, -0.5, 0.5, 1.0), 5 * eval_jacobi(2, 0.5, -0.5, 0.3) / eval_jacobi(2, 0.5, -0.5, 1.0)],
-      [4 * 0.09 - 0.6 - 1, 4 * 0.09 + 0.6 - 1], atol=1e-14)
+uq = np.array([-0.7, 0.3, 0.9])  # three points determine a polynomial of degree 2
+check("Ex. 10: V_2 = 4u^2 - 2u - 1, W_2 = 4u^2 + 2u - 1", [eval_jacobi(2, -0.5, 0.5, uq) / eval_jacobi(2, -0.5, 0.5, 1.0), 5 * eval_jacobi(2, 0.5, -0.5, uq) / eval_jacobi(2, 0.5, -0.5, 1.0)],
+      [4 * uq**2 - 2 * uq - 1, 4 * uq**2 + 2 * uq - 1], atol=1e-14)
 check("Ex. 10: Phi_4, Phi_5 explicit", np.array([Phi(4, x), Phi(5, x)]), np.array([(1 - 10 * x**2 + 5 * x**4), x * (5 - 10 * x**2 + x**4)]) / (1 + x**2) ** 3, atol=1e-14)
 check("Ex. 10: (1+x^2)^-3 = (10 Phi_0 + 5 Phi_2 + Phi_4)/16", (1 + x**2) ** -3.0, (10 * Phi(0, x) + 5 * Phi(2, x) + Phi(4, x)) / 16, atol=1e-15)
 H3 = lambda s: s * (3 * s**4 + 10 * s**2 + 15) / (8 * (1 + s**2) ** 3)

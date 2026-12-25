@@ -14,11 +14,12 @@ compute and check every number, table and figure in it.
 | Path | What it is |
 |---|---|
 | [`code/rfb.py`](code/rfb.py) | Reference implementation: the basis functions φ_n, ψ_n, γ_n (§2) and ρ_n, Φ_k (§5), the closed-form coefficients of §3, the mapped FFT of §4 and the FFT Hilbert transform of §5.4. |
-| [`code/check_paper.py`](code/check_paper.py) | Checks the formulas, the numbers and the numerical exercise answers of the article (256 checks). |
+| [`code/check_paper.py`](code/check_paper.py) | Checks the formulas, the numbers and the numerical exercise answers of the article (260 checks). |
 | [`code/paper_numbers.py`](code/paper_numbers.py) | Computes the numbers in the text that are not closed forms: Tables 1 and 2, Remark 3.3, the captions of Figures 3 and 4, Exercises 5 and 10. |
-| [`code/make_figures.py`](code/make_figures.py) | Draws Figures 1–5. |
+| [`code/make_figures.py`](code/make_figures.py) | Draws Figures 1–5. With `--journal` it draws them for a journal page: 5.125 in wide, every line at least 1 pt thick. |
 | [`outputs/`](outputs) | What [`check_paper.py`](code/check_paper.py) and [`paper_numbers.py`](code/paper_numbers.py) printed when the article was prepared: [`check_paper.txt`](outputs/check_paper.txt), [`paper_numbers.txt`](outputs/paper_numbers.txt). |
-| [`figures/`](figures) | The figures as they appear in the article: [`basis.pdf`](figures/basis.pdf) (Figure 1), [`decay.pdf`](figures/decay.pdf) (Figure 2), [`arctan_heaviside.pdf`](figures/arctan_heaviside.pdf) (Figure 3), [`trig.pdf`](figures/trig.pdf) (Figure 4), [`fft.pdf`](figures/fft.pdf) (Figure 5). |
+| [`figures/`](figures) | The figures as they appear in the preprint: [`basis.pdf`](figures/basis.pdf) (Figure 1), [`decay.pdf`](figures/decay.pdf) (Figure 2), [`arctan_heaviside.pdf`](figures/arctan_heaviside.pdf) (Figure 3), [`trig.pdf`](figures/trig.pdf) (Figure 4), [`fft.pdf`](figures/fft.pdf) (Figure 5). |
+| [`figures_journal/`](figures_journal) | The same five figures in the journal layout (`make_figures.py --journal`): [`basis.pdf`](figures_journal/basis.pdf), [`decay.pdf`](figures_journal/decay.pdf), [`arctan_heaviside.pdf`](figures_journal/arctan_heaviside.pdf), [`trig.pdf`](figures_journal/trig.pdf), [`fft.pdf`](figures_journal/fft.pdf). The curves are the same; lines are thicker, and one legend of Figure 5 is placed differently. |
 
 Section, equation, theorem, table, figure and exercise numbers in the scripts and in their output
 are those of the article.
@@ -30,6 +31,7 @@ are those of the article.
     python3 check_paper.py        # PASS or FAIL for each check; exit status 1 if any check fails
     python3 paper_numbers.py
     python3 make_figures.py       # rewrites ../figures/*.pdf
+    python3 make_figures.py --journal   # rewrites ../figures_journal/*.pdf
 
 The scripts need Python 3 with numpy (2.0 or later), scipy, matplotlib and mpmath; each runs in a
 few seconds. They were last run with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2
@@ -45,7 +47,7 @@ machine to another. What matters is that every line says `PASS` and that the las
 `all checks passed`. The numbers printed by [`paper_numbers.py`](code/paper_numbers.py) should agree with the expected
 ones to the digits quoted in the article.
 
-[`make_figures.py`](code/make_figures.py) draws the same curves as the files in [`figures/`](figures); the position of the labels can
+[`make_figures.py`](code/make_figures.py) draws the same curves as the files in [`figures/`](figures) and, with `--journal`, in [`figures_journal/`](figures_journal); the position of the labels can
 differ by a fraction of a point from one matplotlib installation to another.
 
 ## Using the implementation

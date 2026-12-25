@@ -46,3 +46,6 @@ M =  16: max error (1+x^2)^-2: 2.47e-16   exp(-x^2) vs (2/sqrt(pi)) Dawson: 3.03
 M =  32: max error (1+x^2)^-2: 2.26e-16   exp(-x^2) vs (2/sqrt(pi)) Dawson: 5.88e-05
 M =  64: max error (1+x^2)^-2: 1.60e-16   exp(-x^2) vs (2/sqrt(pi)) Dawson: 2.21e-07
 M = 128: max error (1+x^2)^-2: 1.20e-16   exp(-x^2) vs (2/sqrt(pi)) Dawson: 8.93e-12
+M =   4: max error (1+x^2)^-3: 9.60e-02
+M =   6: max error (1+x^2)^-3: 2.59e-16
+M =   8: max error (1+x^2)^-3: 3.36e-16

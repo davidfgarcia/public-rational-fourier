@@ -136,3 +136,6 @@ for M in (16, 32, 64, 128):
     err1 = np.max(np.abs(hilbert_fft(lambda x: 1 / (1 + x**2) ** 2, M, xh) - xh * (xh**2 + 3) / (2 * (1 + xh**2) ** 2)))
     err2 = np.max(np.abs(hilbert_fft(lambda x: np.exp(-x**2), M, xh) - 2 / np.sqrt(np.pi) * dawsn(xh)))
     print(f"M = {M:3d}: max error (1+x^2)^-2: {err1:.2e}   exp(-x^2) vs (2/sqrt(pi)) Dawson: {err2:.2e}")
+for M in (4, 6, 8):
+    err3 = np.max(np.abs(hilbert_fft(lambda x: 1 / (1 + x**2) ** 3, M, xh) - xh * (3 * xh**4 + 10 * xh**2 + 15) / (8 * (1 + xh**2) ** 3)))
+    print(f"M = {M:3d}: max error (1+x^2)^-3: {err3:.2e}")

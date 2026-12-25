@@ -77,6 +77,9 @@
 [PASS] Sec. 3.2 (Predict): 1/(4+x^2), |c_(n+1)/c_n| = 1/3: max |diff| 5.55e-17
 [PASS] Sec. 3.5: sin x/(1+x^2) has c_n = (a_(n-1) + 2 a_n + a_(n+1))/(8i), n >= 2: max |diff| 5.79e-10
 [PASS] Sec. 3.5: these c_n decay like n^(-7/4), envelope constant 2^(1/4)/(4 sqrt(pi)) = 0.1677: max |diff| 6.88e-05
+[PASS] Sec. 3.5: c_n = (-1)^n L^(3)_(n-2)(2) / (i e (n-1) n (n+1)) for 2 <= n < 400, in exact arithmetic
+[PASS] Sec. 3.5: sum |c_n| converges for sin x/(1+x^2): the terms beyond n = 2000 add less than 1e-3: sum over 2 <= n <= 2000: 0.14732, beyond: < 5.3e-04
+[PASS] Sec. 3.5: the partial sums of sin x/(1+x^2) converge uniformly: sup error at N = 10, 50, 200, 1000 decreases and is at most 2 sum_{n>N} |c_n|: 2.2e-02, 6.8e-03, 1.8e-03, 4.3e-04
 [PASS] Ex. 2: 1/(1+x^4): c_0 = 1/2, even c_n = 0: max |diff| 1.28e-17
 [PASS] Ex. 2: odd ratio 3 - 2 sqrt 2: max |diff| 1.23e-13
 [PASS] Ex. 2: F(w) = (1+w)^4 / (2(1+6w^2+w^4)): max |diff| 6.89e-16
@@ -188,10 +191,10 @@
 [PASS] Thm 5.1: Phi_6 = V_n(u)/(1+x^2), Phi_7 = x W_n(u)/(1+x^2): max |diff| 3.85e-16
 [PASS] Phi_0..Phi_3 explicit: max |diff| 1.11e-16
 [PASS] V_1 = 2u - 1, W_1 = 2u + 1: max |diff| 2.22e-16
-[PASS] Sec. 5.3: x^2 Phi_0(x) -> (-1)^j (2j+1) and x Phi_1(x) -> (-1)^j at infinity: max |diff| 1.02e-14
-[PASS] Sec. 5.3: x^2 Phi_2(x) -> (-1)^j (2j+1) and x Phi_3(x) -> (-1)^j at infinity: max |diff| 7.02e-14
-[PASS] Sec. 5.3: x^2 Phi_4(x) -> (-1)^j (2j+1) and x Phi_5(x) -> (-1)^j at infinity: max |diff| 2.50e-13
-[PASS] Sec. 5.3: x^2 Phi_6(x) -> (-1)^j (2j+1) and x Phi_7(x) -> (-1)^j at infinity: max |diff| 6.31e-13
+[PASS] Sec. 5.3: x^2 Phi_0(x) -> (-1)^j (2j+1) and x Phi_1(x) -> (-1)^j at +infinity and at -infinity: max |diff| 1.02e-14
+[PASS] Sec. 5.3: x^2 Phi_2(x) -> (-1)^j (2j+1) and x Phi_3(x) -> (-1)^j at +infinity and at -infinity: max |diff| 7.02e-14
+[PASS] Sec. 5.3: x^2 Phi_4(x) -> (-1)^j (2j+1) and x Phi_5(x) -> (-1)^j at +infinity and at -infinity: max |diff| 2.50e-13
+[PASS] Sec. 5.3: x^2 Phi_6(x) -> (-1)^j (2j+1) and x Phi_7(x) -> (-1)^j at +infinity and at -infinity: max |diff| 6.31e-13
 [PASS] Sec. 5.3: distance from Phi_1 to the integrable functions of R_0 = sqrt(pi/(2(n+1))): max |diff| 0.00e+00
 [PASS] Sec. 5.3: that closest function is integrable (x R(x) -> 0), n = 0
 [PASS] Sec. 5.3: distance from Phi_1 to the integrable functions of R_1 = sqrt(pi/(2(n+1))): max |diff| 0.00e+00
@@ -200,6 +203,7 @@
 [PASS] Sec. 5.3: that closest function is integrable (x R(x) -> 0), n = 2
 [PASS] Sec. 5.3: distance from Phi_1 to the integrable functions of R_5 = sqrt(pi/(2(n+1))): max |diff| 7.77e-16
 [PASS] Sec. 5.3: that closest function is integrable (x R(x) -> 0), n = 5
+[PASS] Sec. 5.3: the same distance by least squares over all P of degree <= 2n (no use of the Phi_k), n = 0, 1, 2, 5, 10: max |diff| 2.22e-16
 [PASS] Sec. 5.3: ||Phi_1 - Phi_1[1 - (x^2/(1+x^2))^m]||^2 = B(2m + 3/2, 1/2), m = 1, 5, 40: max |diff| 3.33e-16
 [PASS] Sec. 5.3: these errors decrease to zero like m^(-1/4): 0.9908, 0.7269, 0.4434
 [PASS] (5.4) H Phi_0 at x = -2.0: max |diff| 6.66e-16
@@ -218,7 +222,7 @@
 [PASS] (5.4) H Phi_3 at x = 4.0: max |diff| 5.55e-17
 [PASS] H[(1+x^2)^-2](4.0) = x(x^2+3)/(2(1+x^2)^2): max |diff| 2.40e-13
 [PASS] (1+x^2)^-2 = (3/4) Phi_0 + (1/4) Phi_2: max |diff| 1.11e-16
-[PASS] Ex. 10: V_2 = 4u^2 - 2u - 1, W_2 = 4u^2 + 2u - 1: max |diff| 2.22e-16
+[PASS] Ex. 10: V_2 = 4u^2 - 2u - 1, W_2 = 4u^2 + 2u - 1: max |diff| 8.88e-16
 [PASS] Ex. 10: Phi_4, Phi_5 explicit: max |diff| 1.11e-16
 [PASS] Ex. 10: (1+x^2)^-3 = (10 Phi_0 + 5 Phi_2 + Phi_4)/16: max |diff| 2.22e-16
 [PASS] Ex. 10: (10 Phi_1 + 5 Phi_3 + Phi_5)/16 = x(3x^4 + 10x^2 + 15)/(8(1+x^2)^3): max |diff| 1.11e-16
