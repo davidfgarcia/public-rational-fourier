@@ -14,7 +14,7 @@ compute and check every number, table and figure in it.
 | Path | What it is |
 |---|---|
 | [`code/rfb.py`](code/rfb.py) | Reference implementation: the basis functions φ_n, ψ_n, γ_n (§2) and ρ_n, Φ_k (§5), the closed-form coefficients of §3, the mapped FFT of §4 and the FFT Hilbert transform of §5.4. |
-| [`code/check_paper.py`](code/check_paper.py) | Checks the formulas, the numbers and the numerical exercise answers of the article (222 checks). |
+| [`code/check_paper.py`](code/check_paper.py) | Checks the formulas, the numbers and the numerical exercise answers of the article (256 checks). |
 | [`code/paper_numbers.py`](code/paper_numbers.py) | Computes the numbers in the text that are not closed forms: Tables 1 and 2, Remark 3.3, the captions of Figures 3 and 4, Exercises 5 and 10. |
 | [`code/make_figures.py`](code/make_figures.py) | Draws Figures 1–5. |
 | [`outputs/`](outputs) | What [`check_paper.py`](code/check_paper.py) and [`paper_numbers.py`](code/paper_numbers.py) printed when the article was prepared: [`check_paper.txt`](outputs/check_paper.txt), [`paper_numbers.txt`](outputs/paper_numbers.txt). |

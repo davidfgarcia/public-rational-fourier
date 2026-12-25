@@ -12,6 +12,7 @@ from fractions import Fraction as Fr
 import mpmath as mp
 import numpy as np
 from scipy import integrate
+from scipy.special import beta as beta_fn
 from scipy.special import dawsn, eval_genlaguerre, eval_jacobi, eval_laguerre
 
 from rfb import Phi, cauchy_c, gamma, hilbert_fft, mapped_fft, midpoint_grid, phi, psi, rho, trig_a
@@ -114,6 +115,21 @@ true("Fig. 3: S_20 of arctan has its largest value, above pi/2, near x = 13", ab
 SH = 0.5 + sum(2 / (np.pi * k) * psi(k, xo) for k in range(1, 21, 2))
 true("Fig. 3: S_20 of H has its largest value, above 1, near x = 13", abs(xo[np.argmax(SH)] - 13) < 1 and SH.max() > 1,
      f"{SH.max():.4f} at x = {xo[np.argmax(SH)]:.2f}")
+# Predict box of Section 3.2: x/sqrt(1+x^2), 1/(4+x^2), sin x/(1+x^2); the last one is answered in Section 3.5
+cq = mapped_fft(lambda s: s / np.sqrt(1 + s**2), 2**16)
+nq = np.array([100, 400, 1600])
+check("Sec. 3.2 (Predict): x/sqrt(1+x^2) is in row 4, n |c_n| -> 1/pi", nq * np.abs(cq(nq)), 1 / np.pi, rtol=1e-3)
+SQ = sum(2 * (cq(k) * 1j).real * psi(k, np.array([1e12])) for k in range(1, 201))
+true("Sec. 3.2 (Predict): x/sqrt(1+x^2), S_200 -> 0 at infinity, so the uniform error stays 1", abs(SQ[0]) < 1e-6, f"{abs(SQ[0]):.1e}")
+nq = np.arange(0, 12)
+check("Sec. 3.2 (Predict): 1/(4+x^2) is in row 1, c_n = (Prop 3.4 with c = 2)/2, ratio 1/3", mapped_fft(lambda s: 1 / (4 + s**2), 256)(nq), cauchy_c(nq, 2.0) / 2, atol=1e-15)
+check("Sec. 3.2 (Predict): 1/(4+x^2), |c_(n+1)/c_n| = 1/3", np.abs(cauchy_c(nq[2:], 2.0) / cauchy_c(nq[1:-1], 2.0)), 1 / 3, atol=1e-14)
+cs = mapped_fft(lambda s: np.sin(s) / (1 + s**2), 2**16)
+nq = np.arange(2, 400)
+check("Sec. 3.5: sin x/(1+x^2) has c_n = (a_(n-1) + 2 a_n + a_(n+1))/(8i), n >= 2", cs(nq), (trig_a(nq - 1, 1.0) + 2 * trig_a(nq, 1.0) + trig_a(nq + 1, 1.0)) / 8j, atol=1e-9)
+nq = np.arange(900, 1101)
+envq = np.max(nq**1.75 * np.abs(trig_a(nq - 1, 1.0) + 2 * trig_a(nq, 1.0) + trig_a(nq + 1, 1.0)) / 8)
+check("Sec. 3.5: these c_n decay like n^(-7/4), envelope constant 2^(1/4)/(4 sqrt(pi)) = 0.1677", envq, 2**0.25 / (4 * np.sqrt(np.pi)), rtol=1e-2)
 # Table 1 rates
 cq = mapped_fft(lambda s: 1 / (1 + s**4), 2**12)
 check("Ex. 2: 1/(1+x^4): c_0 = 1/2, even c_n = 0", np.array([cq(0)] + [cq(k) for k in range(2, 21, 2)]), np.array([0.5] + [0] * 10), atol=1e-15)
@@ -256,6 +272,21 @@ for n in range(4):
 check("Phi_0..Phi_3 explicit", np.array([Phi(k, x) for k in range(4)]),
       np.array([1 / (1 + x**2), x / (1 + x**2), (1 - 3 * x**2) / (1 + x**2) ** 2, x * (3 - x**2) / (1 + x**2) ** 2]), atol=1e-15)
 check("V_1 = 2u - 1, W_1 = 2u + 1", [eval_jacobi(1, -0.5, 0.5, 0.3) / eval_jacobi(1, -0.5, 0.5, 1.0), 3 * eval_jacobi(1, 0.5, -0.5, 0.3) / eval_jacobi(1, 0.5, -0.5, 1.0)], [2 * 0.3 - 1, 2 * 0.3 + 1], atol=1e-14)
+# Section 5.3: tails of the Phi_k, distance from Phi_1 to the integrable functions of R_n, explicit sequence
+for j in range(4):
+    check(f"Sec. 5.3: x^2 Phi_{2 * j}(x) -> (-1)^j (2j+1) and x Phi_{2 * j + 1}(x) -> (-1)^j at infinity", [1e14 * Phi(2 * j, 1e7), 1e7 * Phi(2 * j + 1, 1e7)],
+          [(-1) ** j * (2 * j + 1), (-1) ** j], atol=1e-6)
+for nq in (0, 1, 2, 5):
+    mu = -((-1.0) ** np.arange(nq + 1)) / (nq + 1)
+    mu[0] += 1  # projection of (1, 0, ..., 0) on the hyperplane sum (-1)^j mu_j = 0
+    Rq = lambda s: sum(mu[j] * Phi(2 * j + 1, s) for j in range(nq + 1))
+    dq = np.sqrt(integrate.quad(lambda s: (Phi(1, s) - Rq(s)) ** 2, -np.inf, np.inf, limit=400)[0])
+    check(f"Sec. 5.3: distance from Phi_1 to the integrable functions of R_{nq} = sqrt(pi/(2(n+1)))", dq, np.sqrt(np.pi / (2 * (nq + 1))), atol=1e-8)
+    true(f"Sec. 5.3: that closest function is integrable (x R(x) -> 0), n = {nq}", abs(1e6 * Rq(1e6)) < 1e-5)
+eq = [integrate.quad(lambda s: (Phi(1, s) * (s**2 / (1 + s**2)) ** m) ** 2, -np.inf, np.inf, limit=400)[0] for m in (1, 5, 40)]
+check("Sec. 5.3: ||Phi_1 - Phi_1[1 - (x^2/(1+x^2))^m]||^2 = B(2m + 3/2, 1/2), m = 1, 5, 40", eq, [beta_fn(2 * m + 1.5, 0.5) for m in (1, 5, 40)], rtol=1e-8)
+true("Sec. 5.3: these errors decrease to zero like m^(-1/4)", eq[0] > eq[1] > eq[2] and abs(eq[2] / np.sqrt(np.pi / 80) - 1) < 0.02, ", ".join(f"{np.sqrt(e):.4f}" for e in eq))
+
 
 def hilbert(f, x0):
     """(1/pi) p.v. int f(y)/(x0 - y) dy by quadrature (Cauchy weight)."""
@@ -270,7 +301,21 @@ for x0 in (-2.0, 0.3, 4.0):
         check(f"(5.4) H Phi_{k} at x = {x0}", hilbert(lambda s: Phi(k, s), x0), want, atol=1e-8)
     check(f"H[(1+x^2)^-2]({x0}) = x(x^2+3)/(2(1+x^2)^2)", hilbert(lambda s: (1 + s**2) ** -2, x0), x0 * (x0**2 + 3) / (2 * (1 + x0**2) ** 2), atol=1e-8)
 check("(1+x^2)^-2 = (3/4) Phi_0 + (1/4) Phi_2", (1 + x**2) ** -2, 0.75 * Phi(0, x) + 0.25 * Phi(2, x), atol=1e-15)
+# Exercise 10, by hand: (1+x^2)^-3
+check("Ex. 10: V_2 = 4u^2 - 2u - 1, W_2 = 4u^2 + 2u - 1", [eval_jacobi(2, -0.5, 0.5, 0.3) / eval_jacobi(2, -0.5, 0.5, 1.0), 5 * eval_jacobi(2, 0.5, -0.5, 0.3) / eval_jacobi(2, 0.5, -0.5, 1.0)],
+      [4 * 0.09 - 0.6 - 1, 4 * 0.09 + 0.6 - 1], atol=1e-14)
+check("Ex. 10: Phi_4, Phi_5 explicit", np.array([Phi(4, x), Phi(5, x)]), np.array([(1 - 10 * x**2 + 5 * x**4), x * (5 - 10 * x**2 + x**4)]) / (1 + x**2) ** 3, atol=1e-14)
+check("Ex. 10: (1+x^2)^-3 = (10 Phi_0 + 5 Phi_2 + Phi_4)/16", (1 + x**2) ** -3.0, (10 * Phi(0, x) + 5 * Phi(2, x) + Phi(4, x)) / 16, atol=1e-15)
+H3 = lambda s: s * (3 * s**4 + 10 * s**2 + 15) / (8 * (1 + s**2) ** 3)
+check("Ex. 10: (10 Phi_1 + 5 Phi_3 + Phi_5)/16 = x(3x^4 + 10x^2 + 15)/(8(1+x^2)^3)", (10 * Phi(1, x) + 5 * Phi(3, x) + Phi(5, x)) / 16, H3(x), atol=1e-15)
+for x0 in (-2.0, 0.3, 1.0, 4.0):
+    check(f"Ex. 10: H[(1+x^2)^-3]({x0}) by quadrature equals that function", hilbert(lambda s: (1 + s**2) ** -3.0, x0), H3(x0), atol=1e-8)
+check("Ex. 10: H[(1+x^2)^-3](1) = 7/16", H3(1.0), 7 / 16, atol=1e-16)
 xh = np.array([-30.0, -3.0, -0.5, 0.0, 0.5, 2.0, 3.0, 10.0, 30.0, 1e3])
+for Mv in (6, 8, 16, 64):
+    check(f"Ex. 10: FFT Hilbert transform of (1+x^2)^-3 exact for M={Mv}", hilbert_fft(lambda s: (1 + s**2) ** -3.0, Mv, xh), H3(xh), atol=1e-15)
+e4 = np.max(np.abs(hilbert_fft(lambda s: (1 + s**2) ** -3.0, 4, xh) - H3(xh)))
+true("Ex. 10: for (1+x^2)^-3 the FFT method is not exact at M=4", e4 > 1e-2, f"{e4:.1e}")
 for Mv in (4, 6, 8, 16, 64):
     check(f"Ex. 10: FFT Hilbert transform of (1+x^2)^-2 exact for M={Mv}", hilbert_fft(lambda s: (1 + s**2) ** -2, Mv, xh), xh * (xh**2 + 3) / (2 * (1 + xh**2) ** 2), atol=1e-15)
 errs = {Mv: np.max(np.abs(hilbert_fft(lambda s: np.exp(-s**2), Mv, xh) - 2 / np.sqrt(np.pi) * dawsn(xh))) for Mv in (16, 32, 64, 128)}
