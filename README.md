@@ -87,9 +87,9 @@ output differs in its last digits, and matplotlib chooses some axis ticks differ
 
 Release v1.0.1 ([doi:10.5281/zenodo.25644448](https://doi.org/10.5281/zenodo.25644448)) is the
 code that the article cites. Release v1.0.0
-([doi:10.5281/zenodo.25555582](https://doi.org/10.5281/zenodo.25555582)) is the code that version 1
-of the arXiv preprint cites; its figures are those of the preprint. Version 1.0.1 checks the
-material added since, and draws the same curves with thicker lines.
+([doi:10.5281/zenodo.25555582](https://doi.org/10.5281/zenodo.25555582)) went with the first
+version of the manuscript (December 22, 2026). Version 1.0.1 checks the material added since,
+and draws the same curves with thicker lines.
 
 ## Generative AI
 
