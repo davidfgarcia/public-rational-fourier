@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25644448.svg)](https://doi.org/10.5281/zenodo.25644448)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25555581.svg)](https://doi.org/10.5281/zenodo.25555581)
 
 # Rational Fourier series on the real line: code
 
@@ -85,11 +85,11 @@ output differs in its last digits, and matplotlib chooses some axis ticks differ
 
 ## Versions
 
-Release v1.0.1 ([doi:10.5281/zenodo.25644448](https://doi.org/10.5281/zenodo.25644448)) is the
-code that the article cites. Release v1.0.0
-([doi:10.5281/zenodo.25555582](https://doi.org/10.5281/zenodo.25555582)) went with the first
-version of the manuscript (December 22, 2026). Version 1.0.1 checks the material added since,
-and draws the same curves with thicker lines.
+Every release of this repository is archived on Zenodo; the DOI
+[10.5281/zenodo.25555581](https://doi.org/10.5281/zenodo.25555581) lists them all and leads to the
+latest. The article cites one release by its own DOI. Release v1.0.0 went with the first version
+of the manuscript (December 22, 2026). Later releases follow the article as submitted: they check
+the material added since, and draw the same curves with thicker lines.
 
 ## Generative AI
 
